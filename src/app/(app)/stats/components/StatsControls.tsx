@@ -81,6 +81,7 @@ const StatsControls = ({
           className="grid grid-cols-2 gap-2 mb-3 sm:mb-4"
         >
           <button
+            aria-pressed={playerType === 'batter'}
             onClick={() => setPlayerType('batter')}
             className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
               playerType === 'batter' ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
@@ -89,6 +90,7 @@ const StatsControls = ({
             BATTER
           </button>
           <button
+            aria-pressed={playerType === 'bowler'}
             onClick={() => setPlayerType('bowler')}
             className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
               playerType === 'bowler' ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
@@ -159,6 +161,7 @@ const StatsControls = ({
             {Array.from({ length: 20 }, (_, i) => i + 1).map((over) => (
               <button
                 key={over}
+                aria-pressed={selectedOvers.includes(over)}
                 onClick={() => handleOverToggle(over)}
                 className={`p-1.5 sm:p-2 rounded-none border-2 border-black font-bold text-xs sm:text-sm md:text-base transition-all duration-200 hover:bg-yellow-300 ${
                   selectedOvers.includes(over) ? 'bg-[#FFC700] text-black' : 'bg-white text-black'

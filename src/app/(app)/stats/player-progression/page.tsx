@@ -105,6 +105,7 @@ export default function PlayerProgressionPage() {
               className="grid grid-cols-3 gap-2"
             >
               <button
+                aria-pressed={!inningsFilter}
                 onClick={() => handleInningsChange('all')}
                 className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
                   !inningsFilter ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
@@ -113,6 +114,7 @@ export default function PlayerProgressionPage() {
                 ALL
               </button>
               <button
+                aria-pressed={inningsFilter === '1'}
                 onClick={() => handleInningsChange('1')}
                 className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
                   inningsFilter === '1' ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
@@ -121,6 +123,7 @@ export default function PlayerProgressionPage() {
                 1ST INNINGS
               </button>
               <button
+                aria-pressed={inningsFilter === '2'}
                 onClick={() => handleInningsChange('2')}
                 className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
                   inningsFilter === '2' ? 'bg-[#FFC700] text-black' : 'bg-white text-black'

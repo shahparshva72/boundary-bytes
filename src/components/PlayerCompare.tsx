@@ -156,6 +156,7 @@ export default function PlayerCompare() {
                   key={type}
                   variant={statType === type ? 'primary' : 'secondary'}
                   size="md"
+                  aria-pressed={statType === type}
                   onClick={() => setStatType(type)}
                   className="flex-1 capitalize"
                 >
