@@ -91,9 +91,15 @@ export default function TeamRunRateTab() {
 
       <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
         <div className="flex-1">
-          <label className="block text-sm font-bold text-black mb-1">Select Team</label>
+          <label
+            htmlFor="team-runrate-team-select"
+            className="block text-sm font-bold text-black mb-1"
+          >
+            Select Team
+          </label>
           <Select
             instanceId="team-runrate-team-select"
+            inputId="team-runrate-team-select"
             options={teamOptions}
             value={selectedTeam}
             onChange={(newValue) => setSelectedTeamValue(newValue?.value || null)}
@@ -103,9 +109,15 @@ export default function TeamRunRateTab() {
           />
         </div>
         <div className="flex-1">
-          <label className="block text-sm font-bold text-black mb-1">Select Season</label>
+          <label
+            htmlFor="team-runrate-season-select"
+            className="block text-sm font-bold text-black mb-1"
+          >
+            Select Season
+          </label>
           <Select
             instanceId="team-runrate-season-select"
+            inputId="team-runrate-season-select"
             options={seasonOptions}
             value={selectedSeason}
             onChange={(newValue) => setSelectedSeasonValue(newValue?.value || null)}

@@ -50,7 +50,12 @@ export default function LeagueComparison() {
             How the leagues in your current selection score. Run rates are runs per six balls.
           </p>
           <div className="max-w-xs">
-            <label className="block text-xs font-black text-black uppercase mb-1">Period</label>
+            <label
+              htmlFor="leagues-since"
+              className="block text-xs font-black text-black uppercase mb-1"
+            >
+              Period
+            </label>
             <Select
               options={SINCE_OPTIONS}
               value={
@@ -59,6 +64,7 @@ export default function LeagueComparison() {
               onChange={(val) => setSince(Number(val?.value ?? 0))}
               isSearchable={false}
               instanceId="leagues-since"
+              inputId="leagues-since"
             />
           </div>
         </CardContent>

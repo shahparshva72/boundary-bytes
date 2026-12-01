@@ -87,7 +87,12 @@ export default function Matches({ initialPage, initialSeason }: MatchesProps) {
         {/* Season Filter */}
         {seasons.length > MAX_SEASON_BUTTONS && (
           <div className="w-full max-w-xs">
-            <label className="block text-xs font-black text-black uppercase mb-1">Season</label>
+            <label
+              htmlFor="matches-season"
+              className="block text-xs font-black text-black uppercase mb-1"
+            >
+              Season
+            </label>
             <Select
               options={[
                 { value: '', label: 'All Seasons' },
@@ -98,6 +103,7 @@ export default function Matches({ initialPage, initialSeason }: MatchesProps) {
                 router.push(option?.value ? `/?season=${encodeURIComponent(option.value)}` : '/')
               }
               instanceId="matches-season"
+              inputId="matches-season"
             />
           </div>
         )}

@@ -22,6 +22,8 @@ interface SelectProps {
   className?: string;
   id?: string;
   instanceId?: string;
+  inputId?: string;
+  'aria-label'?: string;
 }
 
 function Select({
@@ -36,6 +38,8 @@ function Select({
   className = '',
   id,
   instanceId,
+  inputId,
+  'aria-label': ariaLabel,
 }: SelectProps) {
   const handleChange = (newValue: unknown) => {
     onChange(newValue as SelectOption | null);
@@ -54,6 +58,8 @@ function Select({
         isLoading={isLoading}
         id={id}
         instanceId={instanceId}
+        inputId={inputId}
+        aria-label={ariaLabel}
         styles={neoBrutalistStyles}
         menuPortalTarget={typeof window !== 'undefined' ? document.body : undefined}
         menuPosition="fixed"

@@ -179,7 +179,10 @@ export default function PhaseLeaders() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">
+              <label
+                htmlFor="phase-leaders-type"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
                 Discipline
               </label>
               <Select
@@ -194,10 +197,16 @@ export default function PhaseLeaders() {
                 }
                 isSearchable={false}
                 instanceId="phase-leaders-type"
+                inputId="phase-leaders-type"
               />
             </div>
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Phase</label>
+              <label
+                htmlFor="phase-leaders-phase"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Phase
+              </label>
               <Select
                 options={PHASE_OPTIONS}
                 value={PHASE_OPTIONS.find((option) => option.value === phase) ?? null}
@@ -209,10 +218,16 @@ export default function PhaseLeaders() {
                 }
                 isSearchable={false}
                 instanceId="phase-leaders-phase"
+                inputId="phase-leaders-phase"
               />
             </div>
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Rank By</label>
+              <label
+                htmlFor="phase-leaders-rank"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Rank By
+              </label>
               <Select
                 options={rankOptions}
                 value={rankOptions.find((option) => option.value === rank.metric) ?? null}
@@ -221,10 +236,14 @@ export default function PhaseLeaders() {
                 }
                 isSearchable={false}
                 instanceId="phase-leaders-rank"
+                inputId="phase-leaders-rank"
               />
             </div>
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">
+              <label
+                htmlFor="phase-leaders-min-balls"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
                 {config.ballsLabel}
               </label>
               <Select
@@ -241,10 +260,16 @@ export default function PhaseLeaders() {
                 }
                 isSearchable={false}
                 instanceId="phase-leaders-min-balls"
+                inputId="phase-leaders-min-balls"
               />
             </div>
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Seasons</label>
+              <label
+                htmlFor="phase-leaders-seasons"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Seasons
+              </label>
               <MultiSelect
                 options={seasonOptions}
                 value={seasons.map((season) => ({ value: season, label: season }))}
@@ -257,6 +282,7 @@ export default function PhaseLeaders() {
                 placeholder="All seasons..."
                 maxSelections={10}
                 instanceId="phase-leaders-seasons"
+                inputId="phase-leaders-seasons"
               />
             </div>
           </div>

@@ -96,8 +96,8 @@ export default function MultiMatchup() {
             Mode
           </label>
           <Select
-            id="mode-select"
             instanceId="mode-select"
+            inputId="mode-select"
             options={modeOptions}
             value={modeOptions.find((o) => o.value === mode) || modeOptions[0]}
             onChange={(newValue) => {
@@ -120,8 +120,8 @@ export default function MultiMatchup() {
               {playerLabel}
             </label>
             <Select
-              id="player-select"
               instanceId="player-select"
+              inputId="player-select"
               options={playerOptions}
               value={selectedPlayer}
               onChange={(newValue) => setSelectedPlayerValue(newValue?.value || null)}
@@ -138,8 +138,8 @@ export default function MultiMatchup() {
               {opponentLabel} (max 5)
             </label>
             <MultiSelect
-              id="opponents-select"
               instanceId="opponents-select"
+              inputId="opponents-select"
               options={opponentOptions}
               value={selectedOpponentOptions}
               onChange={(newValue) => setSelectedOpponents(newValue.map((o) => o.value))}

@@ -22,6 +22,8 @@ interface MultiSelectProps {
   className?: string;
   id?: string;
   instanceId?: string;
+  inputId?: string;
+  'aria-label'?: string;
   maxSelections?: number;
 }
 
@@ -37,6 +39,8 @@ function MultiSelect({
   className = '',
   id,
   instanceId,
+  inputId,
+  'aria-label': ariaLabel,
   maxSelections = 5,
 }: MultiSelectProps) {
   const handleChange = (newValue: unknown) => {
@@ -62,6 +66,8 @@ function MultiSelect({
         isLoading={isLoading}
         id={id}
         instanceId={instanceId}
+        inputId={inputId}
+        aria-label={ariaLabel}
         styles={neoBrutalistStyles}
         menuPortalTarget={typeof window !== 'undefined' ? document.body : undefined}
         menuPosition="fixed"

@@ -68,7 +68,10 @@ export default function RunScorers() {
 
         <CardContent className="border-b-2 border-black">
           <div className="max-w-xs">
-            <label className="block text-xs font-black text-black uppercase mb-1">
+            <label
+              htmlFor="run-scorers-batting-position"
+              className="block text-xs font-black text-black uppercase mb-1"
+            >
               Batting Position
             </label>
             <MultiSelect
@@ -82,6 +85,7 @@ export default function RunScorers() {
               maxSelections={11}
               isSearchable={false}
               instanceId="run-scorers-batting-position"
+              inputId="run-scorers-batting-position"
             />
           </div>
         </CardContent>

@@ -73,11 +73,15 @@ export default function PlayerProgressionPage() {
         <div className="w-full max-w-2xl mx-auto mb-4 sm:mb-6 space-y-4">
           {/* Player Selection */}
           <div>
-            <label className="block text-base sm:text-lg font-bold mb-2 text-black">
+            <label
+              htmlFor="player-progression-select"
+              className="block text-base sm:text-lg font-bold mb-2 text-black"
+            >
               Select Batter
             </label>
             <Select
               instanceId="player-progression-select"
+              inputId="player-progression-select"
               options={batterOptions}
               value={selectedPlayer}
               onChange={handlePlayerChange}
@@ -89,10 +93,17 @@ export default function PlayerProgressionPage() {
 
           {/* Innings Filter */}
           <div>
-            <label className="block text-base sm:text-lg font-bold mb-2 text-black">
+            <span
+              id="player-progression-innings-label"
+              className="block text-base sm:text-lg font-bold mb-2 text-black"
+            >
               Filter by Innings
-            </label>
-            <div className="grid grid-cols-3 gap-2">
+            </span>
+            <div
+              role="group"
+              aria-labelledby="player-progression-innings-label"
+              className="grid grid-cols-3 gap-2"
+            >
               <button
                 onClick={() => handleInningsChange('all')}
                 className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${

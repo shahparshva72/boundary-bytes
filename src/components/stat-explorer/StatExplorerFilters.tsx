@@ -230,7 +230,10 @@ export default function StatExplorerFilters({
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">
+              <label
+                htmlFor="stat-explorer-dimensions"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
                 Group By (Dimensions)
               </label>
               <MultiSelect
@@ -241,11 +244,15 @@ export default function StatExplorerFilters({
                 maxSelections={3}
                 isSearchable
                 instanceId="stat-explorer-dimensions"
+                inputId="stat-explorer-dimensions"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">
+              <label
+                htmlFor="stat-explorer-metrics"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
                 Statistics (Metrics)
               </label>
               <MultiSelect
@@ -256,6 +263,7 @@ export default function StatExplorerFilters({
                 maxSelections={8}
                 isSearchable
                 instanceId="stat-explorer-metrics"
+                inputId="stat-explorer-metrics"
               />
             </div>
           </div>
@@ -269,7 +277,12 @@ export default function StatExplorerFilters({
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Teams</label>
+              <label
+                htmlFor="stat-explorer-teams"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Teams
+              </label>
               <MultiSelect
                 options={teamOptions}
                 value={teamValues}
@@ -283,12 +296,16 @@ export default function StatExplorerFilters({
                 maxSelections={5}
                 isSearchable
                 instanceId="stat-explorer-teams"
+                inputId="stat-explorer-teams"
               />
             </div>
 
             {reportType !== 'team' && (
               <div>
-                <label className="block text-xs font-black text-black uppercase mb-1">
+                <label
+                  htmlFor="stat-explorer-opposition"
+                  className="block text-xs font-black text-black uppercase mb-1"
+                >
                   Opposition
                 </label>
                 <MultiSelect
@@ -304,6 +321,7 @@ export default function StatExplorerFilters({
                   maxSelections={5}
                   isSearchable
                   instanceId="stat-explorer-opposition"
+                  inputId="stat-explorer-opposition"
                 />
               </div>
             )}
@@ -316,7 +334,12 @@ export default function StatExplorerFilters({
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Seasons</label>
+              <label
+                htmlFor="stat-explorer-seasons"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Seasons
+              </label>
               <MultiSelect
                 options={seasonOptions}
                 value={seasonValues}
@@ -330,11 +353,17 @@ export default function StatExplorerFilters({
                 maxSelections={10}
                 isSearchable
                 instanceId="stat-explorer-seasons"
+                inputId="stat-explorer-seasons"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Venue</label>
+              <label
+                htmlFor="stat-explorer-venues"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Venue
+              </label>
               <MultiSelect
                 options={venueOptions}
                 value={venueValues}
@@ -348,11 +377,17 @@ export default function StatExplorerFilters({
                 maxSelections={5}
                 isSearchable
                 instanceId="stat-explorer-venues"
+                inputId="stat-explorer-venues"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">City</label>
+              <label
+                htmlFor="stat-explorer-cities"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                City
+              </label>
               <MultiSelect
                 options={cityOptions}
                 value={cityValues}
@@ -366,6 +401,7 @@ export default function StatExplorerFilters({
                 maxSelections={5}
                 isSearchable
                 instanceId="stat-explorer-cities"
+                inputId="stat-explorer-cities"
               />
             </div>
           </CardContent>
@@ -377,7 +413,10 @@ export default function StatExplorerFilters({
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">
+              <label
+                htmlFor="stat-explorer-toss-winner"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
                 Toss Winner
               </label>
               <MultiSelect
@@ -393,11 +432,15 @@ export default function StatExplorerFilters({
                 maxSelections={5}
                 isSearchable
                 instanceId="stat-explorer-toss-winner"
+                inputId="stat-explorer-toss-winner"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">
+              <label
+                htmlFor="stat-explorer-toss-decision"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
                 Toss Decision
               </label>
               <MultiSelect
@@ -413,11 +456,17 @@ export default function StatExplorerFilters({
                 maxSelections={2}
                 isSearchable={false}
                 instanceId="stat-explorer-toss-decision"
+                inputId="stat-explorer-toss-decision"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Innings</label>
+              <label
+                htmlFor="stat-explorer-innings"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Innings
+              </label>
               <MultiSelect
                 options={inningsOptions}
                 value={inningsValues}
@@ -431,6 +480,7 @@ export default function StatExplorerFilters({
                 maxSelections={2}
                 isSearchable={false}
                 instanceId="stat-explorer-innings"
+                inputId="stat-explorer-innings"
               />
             </div>
           </CardContent>
@@ -445,7 +495,10 @@ export default function StatExplorerFilters({
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-black text-black uppercase mb-1">
+                <label
+                  htmlFor="stat-explorer-phase"
+                  className="block text-xs font-black text-black uppercase mb-1"
+                >
                   Match Phase
                 </label>
                 <Select
@@ -461,11 +514,15 @@ export default function StatExplorerFilters({
                   isClearable
                   isSearchable={false}
                   instanceId="stat-explorer-phase"
+                  inputId="stat-explorer-phase"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-black text-black uppercase mb-1">
+                <label
+                  htmlFor="stat-explorer-min-balls"
+                  className="block text-xs font-black text-black uppercase mb-1"
+                >
                   {reportType === 'bowling' ? 'Minimum Balls Bowled' : 'Minimum Balls Faced'}
                 </label>
                 <Select
@@ -481,6 +538,7 @@ export default function StatExplorerFilters({
                   isClearable
                   isSearchable={false}
                   instanceId="stat-explorer-min-balls"
+                  inputId="stat-explorer-min-balls"
                 />
               </div>
             </div>
@@ -498,7 +556,10 @@ export default function StatExplorerFilters({
               {reportType === 'batting' && (
                 <>
                   <div>
-                    <label className="block text-xs font-black text-black uppercase mb-1">
+                    <label
+                      htmlFor="stat-explorer-batting-hand"
+                      className="block text-xs font-black text-black uppercase mb-1"
+                    >
                       Player Batting Hand
                     </label>
                     <Select
@@ -522,11 +583,15 @@ export default function StatExplorerFilters({
                       isClearable
                       isSearchable={false}
                       instanceId="stat-explorer-batting-hand"
+                      inputId="stat-explorer-batting-hand"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black text-black uppercase mb-1">
+                    <label
+                      htmlFor="stat-explorer-batting-position"
+                      className="block text-xs font-black text-black uppercase mb-1"
+                    >
                       Batting Position
                     </label>
                     <MultiSelect
@@ -542,11 +607,15 @@ export default function StatExplorerFilters({
                       maxSelections={11}
                       isSearchable={false}
                       instanceId="stat-explorer-batting-position"
+                      inputId="stat-explorer-batting-position"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black text-black uppercase mb-1">
+                    <label
+                      htmlFor="stat-explorer-opponent-bowling-type"
+                      className="block text-xs font-black text-black uppercase mb-1"
+                    >
                       Opponent Bowling Type
                     </label>
                     <Select
@@ -572,11 +641,15 @@ export default function StatExplorerFilters({
                       isClearable
                       isSearchable={false}
                       instanceId="stat-explorer-opponent-bowling-type"
+                      inputId="stat-explorer-opponent-bowling-type"
                     />
                   </div>
 
                   <div className="sm:col-span-2 md:col-span-1 lg:col-span-3">
-                    <label className="block text-xs font-black text-black uppercase mb-1">
+                    <label
+                      htmlFor="stat-explorer-opponent-bowling-sub-type"
+                      className="block text-xs font-black text-black uppercase mb-1"
+                    >
                       Opponent Bowling Sub-Type
                     </label>
                     <MultiSelect
@@ -594,6 +667,7 @@ export default function StatExplorerFilters({
                       maxSelections={5}
                       isSearchable
                       instanceId="stat-explorer-opponent-bowling-sub-type"
+                      inputId="stat-explorer-opponent-bowling-sub-type"
                     />
                   </div>
                 </>
@@ -602,7 +676,10 @@ export default function StatExplorerFilters({
               {reportType === 'bowling' && (
                 <>
                   <div>
-                    <label className="block text-xs font-black text-black uppercase mb-1">
+                    <label
+                      htmlFor="stat-explorer-bowling-type"
+                      className="block text-xs font-black text-black uppercase mb-1"
+                    >
                       Player Bowling Type
                     </label>
                     <Select
@@ -626,11 +703,15 @@ export default function StatExplorerFilters({
                       isClearable
                       isSearchable={false}
                       instanceId="stat-explorer-bowling-type"
+                      inputId="stat-explorer-bowling-type"
                     />
                   </div>
 
                   <div className="sm:col-span-2 md:col-span-2 lg:col-span-4">
-                    <label className="block text-xs font-black text-black uppercase mb-1">
+                    <label
+                      htmlFor="stat-explorer-bowling-sub-type"
+                      className="block text-xs font-black text-black uppercase mb-1"
+                    >
                       Player Bowling Sub-Type
                     </label>
                     <MultiSelect
@@ -648,11 +729,15 @@ export default function StatExplorerFilters({
                       maxSelections={5}
                       isSearchable
                       instanceId="stat-explorer-bowling-sub-type"
+                      inputId="stat-explorer-bowling-sub-type"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black text-black uppercase mb-1">
+                    <label
+                      htmlFor="stat-explorer-opponent-batting-hand"
+                      className="block text-xs font-black text-black uppercase mb-1"
+                    >
                       Opponent Batting Hand
                     </label>
                     <Select
@@ -678,6 +763,7 @@ export default function StatExplorerFilters({
                       isClearable
                       isSearchable={false}
                       instanceId="stat-explorer-opponent-batting-hand"
+                      inputId="stat-explorer-opponent-batting-hand"
                     />
                   </div>
                 </>

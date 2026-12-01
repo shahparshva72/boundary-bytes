@@ -79,7 +79,12 @@ export default function VenueStats() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl">
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Sort By</label>
+              <label
+                htmlFor="venues-sort"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Sort By
+              </label>
               <Select
                 options={SORT_OPTIONS}
                 value={SORT_OPTIONS.find((option) => option.value === sort) ?? SORT_OPTIONS[0]}
@@ -88,10 +93,16 @@ export default function VenueStats() {
                 }
                 isSearchable={false}
                 instanceId="venues-sort"
+                inputId="venues-sort"
               />
             </div>
             <div>
-              <label className="block text-xs font-black text-black uppercase mb-1">Period</label>
+              <label
+                htmlFor="venues-since"
+                className="block text-xs font-black text-black uppercase mb-1"
+              >
+                Period
+              </label>
               <Select
                 options={SINCE_OPTIONS}
                 value={
@@ -102,6 +113,7 @@ export default function VenueStats() {
                 }
                 isSearchable={false}
                 instanceId="venues-since"
+                inputId="venues-since"
               />
             </div>
           </div>

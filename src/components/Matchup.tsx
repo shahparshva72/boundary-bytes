@@ -71,8 +71,8 @@ export default function Matchup() {
             Batter
           </label>
           <Select
-            id="batter-select"
             instanceId="batter-select"
+            inputId="batter-select"
             options={batterOptions}
             value={selectedBatter}
             onChange={(newValue) => setSelectedBatterValue(newValue?.value || null)}
@@ -88,8 +88,8 @@ export default function Matchup() {
             Bowler
           </label>
           <Select
-            id="bowler-select"
             instanceId="bowler-select"
+            inputId="bowler-select"
             options={bowlerOptions}
             value={selectedBowler}
             onChange={(newValue) => setSelectedBowlerValue(newValue?.value || null)}
