@@ -67,7 +67,12 @@ export default function LeagueRunRateTrendChart({ data }: { data: LeagueTrendPoi
           </p>
         </div>
         <div className="w-full sm:w-80">
-          <label className="block text-xs font-black text-black uppercase mb-1">Leagues</label>
+          <label
+            htmlFor="runrate-trend-leagues"
+            className="block text-xs font-black text-black uppercase mb-1"
+          >
+            Leagues
+          </label>
           <MultiSelect
             options={leagues.map((league) => ({ value: league, label: league }))}
             value={selected.map((league) => ({ value: league, label: league }))}
@@ -75,6 +80,7 @@ export default function LeagueRunRateTrendChart({ data }: { data: LeagueTrendPoi
             maxSelections={LINE_COLORS.length}
             isClearable={false}
             instanceId="runrate-trend-leagues"
+            inputId="runrate-trend-leagues"
           />
         </div>
       </div>

@@ -98,12 +98,15 @@ export default function PlayerCompare() {
     <div className="flex flex-col gap-2 sm:gap-3 w-full mx-auto my-1 sm:my-4">
       <div className="flex flex-col gap-2 pb-12 sm:pb-16">
         <div className="w-full">
-          <label className="block text-xs sm:text-sm font-bold text-black mb-0.5 sm:mb-1">
+          <label
+            htmlFor="players-select"
+            className="block text-xs sm:text-sm font-bold text-black mb-0.5 sm:mb-1"
+          >
             Select Players (2-5)
           </label>
           <MultiSelect
-            id="players-select"
             instanceId="players-select"
+            inputId="players-select"
             options={playerOptions}
             value={selectedPlayers}
             onChange={(newValue) => {
@@ -117,12 +120,15 @@ export default function PlayerCompare() {
 
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="w-full sm:w-1/2">
-            <label className="block text-xs sm:text-sm font-bold text-black mb-0.5 sm:mb-1">
+            <label
+              htmlFor="seasons-select"
+              className="block text-xs sm:text-sm font-bold text-black mb-0.5 sm:mb-1"
+            >
               Seasons
             </label>
             <MultiSelect
-              id="seasons-select"
               instanceId="seasons-select"
+              inputId="seasons-select"
               options={seasonOptions}
               value={selectedSeasons}
               onChange={(newValue) => {
@@ -134,15 +140,23 @@ export default function PlayerCompare() {
           </div>
 
           <div className="w-full sm:w-1/2">
-            <label className="block text-xs sm:text-sm font-bold text-black mb-0.5 sm:mb-1">
+            <span
+              id="player-compare-stat-type-label"
+              className="block text-xs sm:text-sm font-bold text-black mb-0.5 sm:mb-1"
+            >
               Stat Type
-            </label>
-            <div className="flex gap-1.5">
+            </span>
+            <div
+              role="group"
+              aria-labelledby="player-compare-stat-type-label"
+              className="flex gap-1.5"
+            >
               {STAT_TYPES.map((type) => (
                 <Button
                   key={type}
                   variant={statType === type ? 'primary' : 'secondary'}
                   size="md"
+                  aria-pressed={statType === type}
                   onClick={() => setStatType(type)}
                   className="flex-1 capitalize"
                 >

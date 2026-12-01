@@ -69,9 +69,19 @@ const StatsControls = ({
   return (
     <div className="w-full max-w-2xl py-2">
       <div className="mb-3 sm:mb-4">
-        <label className="block text-base sm:text-lg font-bold mb-2 text-black">Player Type</label>
-        <div className="grid grid-cols-2 gap-2 mb-3 sm:mb-4">
+        <span
+          id="advanced-stats-player-type-label"
+          className="block text-base sm:text-lg font-bold mb-2 text-black"
+        >
+          Player Type
+        </span>
+        <div
+          role="group"
+          aria-labelledby="advanced-stats-player-type-label"
+          className="grid grid-cols-2 gap-2 mb-3 sm:mb-4"
+        >
           <button
+            aria-pressed={playerType === 'batter'}
             onClick={() => setPlayerType('batter')}
             className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
               playerType === 'batter' ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
@@ -80,6 +90,7 @@ const StatsControls = ({
             BATTER
           </button>
           <button
+            aria-pressed={playerType === 'bowler'}
             onClick={() => setPlayerType('bowler')}
             className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
               playerType === 'bowler' ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
@@ -91,11 +102,15 @@ const StatsControls = ({
       </div>
 
       <div className="mb-3 sm:mb-4">
-        <label className="block text-base sm:text-lg font-bold mb-2 text-black">
+        <label
+          htmlFor="advanced-stats-player-select"
+          className="block text-base sm:text-lg font-bold mb-2 text-black"
+        >
           Select {playerType === 'batter' ? 'Batter' : 'Bowler'}
         </label>
         <Select
           instanceId="advanced-stats-player-select"
+          inputId="advanced-stats-player-select"
           options={playerOptions}
           value={selectedPlayer}
           onChange={(newValue: unknown) =>
@@ -113,11 +128,15 @@ const StatsControls = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
         <div>
-          <label className="block text-base sm:text-lg font-bold mb-2 text-black">
+          <label
+            htmlFor="advanced-stats-phase-select"
+            className="block text-base sm:text-lg font-bold mb-2 text-black"
+          >
             Select Phase
           </label>
           <Select
             instanceId="advanced-stats-phase-select"
+            inputId="advanced-stats-phase-select"
             options={phaseOptions}
             value={selectedPhase}
             onChange={(newValue: unknown) =>
@@ -128,13 +147,21 @@ const StatsControls = ({
           />
         </div>
         <div>
-          <label className="block text-base sm:text-lg font-bold mb-2 text-black">
+          <span
+            id="advanced-stats-overs-label"
+            className="block text-base sm:text-lg font-bold mb-2 text-black"
+          >
             Select Overs
-          </label>
-          <div className="grid grid-cols-5 gap-1 sm:gap-2">
+          </span>
+          <div
+            role="group"
+            aria-labelledby="advanced-stats-overs-label"
+            className="grid grid-cols-5 gap-1 sm:gap-2"
+          >
             {Array.from({ length: 20 }, (_, i) => i + 1).map((over) => (
               <button
                 key={over}
+                aria-pressed={selectedOvers.includes(over)}
                 onClick={() => handleOverToggle(over)}
                 className={`p-1.5 sm:p-2 rounded-none border-2 border-black font-bold text-xs sm:text-sm md:text-base transition-all duration-200 hover:bg-yellow-300 ${
                   selectedOvers.includes(over) ? 'bg-[#FFC700] text-black' : 'bg-white text-black'

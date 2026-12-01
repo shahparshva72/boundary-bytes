@@ -73,11 +73,15 @@ export default function PlayerProgressionPage() {
         <div className="w-full max-w-2xl mx-auto mb-4 sm:mb-6 space-y-4">
           {/* Player Selection */}
           <div>
-            <label className="block text-base sm:text-lg font-bold mb-2 text-black">
+            <label
+              htmlFor="player-progression-select"
+              className="block text-base sm:text-lg font-bold mb-2 text-black"
+            >
               Select Batter
             </label>
             <Select
               instanceId="player-progression-select"
+              inputId="player-progression-select"
               options={batterOptions}
               value={selectedPlayer}
               onChange={handlePlayerChange}
@@ -89,11 +93,19 @@ export default function PlayerProgressionPage() {
 
           {/* Innings Filter */}
           <div>
-            <label className="block text-base sm:text-lg font-bold mb-2 text-black">
+            <span
+              id="player-progression-innings-label"
+              className="block text-base sm:text-lg font-bold mb-2 text-black"
+            >
               Filter by Innings
-            </label>
-            <div className="grid grid-cols-3 gap-2">
+            </span>
+            <div
+              role="group"
+              aria-labelledby="player-progression-innings-label"
+              className="grid grid-cols-3 gap-2"
+            >
               <button
+                aria-pressed={!inningsFilter}
                 onClick={() => handleInningsChange('all')}
                 className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
                   !inningsFilter ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
@@ -102,6 +114,7 @@ export default function PlayerProgressionPage() {
                 ALL
               </button>
               <button
+                aria-pressed={inningsFilter === '1'}
                 onClick={() => handleInningsChange('1')}
                 className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
                   inningsFilter === '1' ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
@@ -110,6 +123,7 @@ export default function PlayerProgressionPage() {
                 1ST INNINGS
               </button>
               <button
+                aria-pressed={inningsFilter === '2'}
                 onClick={() => handleInningsChange('2')}
                 className={`p-2 sm:p-3 rounded-none border-2 border-black font-bold text-sm sm:text-base transition-all duration-200 hover:bg-yellow-300 ${
                   inningsFilter === '2' ? 'bg-[#FFC700] text-black' : 'bg-white text-black'
