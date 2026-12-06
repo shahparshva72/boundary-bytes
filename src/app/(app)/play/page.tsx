@@ -12,6 +12,9 @@ const GameLoading = () => (
   </div>
 );
 
+const Chase300Game = nextDynamic(() => import('@/components/games/chase-300/Chase300Game'), {
+  loading: GameLoading,
+});
 const DailyChallengeGame = nextDynamic(
   () => import('@/components/games/daily-challenge/DailyChallengeGame'),
   { loading: GameLoading },
@@ -41,6 +44,9 @@ export default function PlayPage() {
         </PlayTab>
         <PlayTab id="daily">
           <DailyChallengeGame />
+        </PlayTab>
+        <PlayTab id="chase">
+          <Chase300Game />
         </PlayTab>
       </PlayTabs>
     </Layout>

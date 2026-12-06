@@ -16,12 +16,24 @@ interface GameStore {
   dailyProgress: DailyProgress | null;
   dailyStreak: number;
   lastDailyDate: string | null;
+  // Chase 300 is played per league. The API holds the games; this browser
+  // only remembers which league was chosen, the game in progress (or last
+  // played) in each league, and the games it put on each leaderboard.
+  chaseLeague: string | null;
+  chaseRunIds: Record<string, string>;
+  chaseSubmittedIds: Record<string, string[]>;
   setStatGuesserBestStreak: (scopeKey: string, streak: number) => void;
   setMatchupBestScore: (scopeKey: string, score: number) => void;
   setDailyProgress: (progress: DailyProgress) => void;
   clearDailyProgressIfNewDay: (today: string, scopeKey: string) => void;
   updateDailyStreak: (today: string, completed: boolean) => void;
+  setChaseLeague: (league: string) => void;
+  setChaseRunId: (league: string, runId: string | null) => void;
+  addChaseSubmittedId: (league: string, runId: string) => void;
 }
+
+// The leaderboard looks up at most this many of a browser's own games.
+const MAX_CHASE_SUBMITTED_IDS = 25;
 
 export const useGameStore = create<GameStore>()(
   persist(
@@ -31,6 +43,9 @@ export const useGameStore = create<GameStore>()(
       dailyProgress: null,
       dailyStreak: 0,
       lastDailyDate: null,
+      chaseLeague: null,
+      chaseRunIds: {},
+      chaseSubmittedIds: {},
       setStatGuesserBestStreak: (league, streak) =>
         set((state) => ({
           statGuesserBestStreak: {
@@ -68,6 +83,25 @@ export const useGameStore = create<GameStore>()(
         const nextStreak = lastDailyDate === yesterdayISO ? dailyStreak + 1 : 1;
         set({ dailyStreak: nextStreak, lastDailyDate: today });
       },
+      setChaseLeague: (league) => set({ chaseLeague: league }),
+      setChaseRunId: (league, runId) =>
+        set((state) => {
+          const { [league]: _previous, ...others } = state.chaseRunIds;
+          return { chaseRunIds: runId ? { ...others, [league]: runId } : others };
+        }),
+      addChaseSubmittedId: (league, runId) =>
+        set((state) => {
+          const ids = state.chaseSubmittedIds[league] ?? [];
+          if (ids.includes(runId)) {
+            return state;
+          }
+          return {
+            chaseSubmittedIds: {
+              ...state.chaseSubmittedIds,
+              [league]: [runId, ...ids].slice(0, MAX_CHASE_SUBMITTED_IDS),
+            },
+          };
+        }),
     }),
     {
       name: 'boundary-bytes-games',
