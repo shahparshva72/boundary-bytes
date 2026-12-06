@@ -1,15 +1,16 @@
 'use client';
 
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 
-const GAME_TABS = ['stat-guesser', 'matchup', 'daily'] as const;
+const GAME_TABS = ['stat-guesser', 'matchup', 'daily', 'chase'] as const;
 export type GameTab = (typeof GAME_TABS)[number];
 
 const GAME_LABELS: Record<GameTab, string> = {
   'stat-guesser': 'Stat Guesser',
   matchup: 'Matchup Showdown',
   daily: 'Daily Challenge',
+  chase: 'Chase 300',
 };
 
 interface PlayTabProps {
@@ -27,6 +28,12 @@ const gameParser = parseAsStringLiteral(GAME_TABS);
 const PlayTabs = ({ children, defaultTab = 'stat-guesser' }: PlayTabsProps) => {
   const [activeGame, setActiveGame] = useQueryState('game', gameParser.withDefault(defaultTab));
 
+  // On a narrow screen the tabs scroll sideways: keep the active one in view.
+  const activeTabRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    activeTabRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [activeGame]);
+
   return (
     <div className="w-full max-w-7xl mx-auto">
       <div className="overflow-x-auto scrollbar-hide -mx-2 px-2 sm:mx-0 sm:px-0 md:flex md:justify-center">
@@ -34,6 +41,7 @@ const PlayTabs = ({ children, defaultTab = 'stat-guesser' }: PlayTabsProps) => {
           {children.map((child) => (
             <button
               key={child.props.id}
+              ref={activeGame === child.props.id ? activeTabRef : undefined}
               type="button"
               className={`${
                 activeGame === child.props.id
