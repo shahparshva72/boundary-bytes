@@ -67,6 +67,7 @@ export interface ChaseOfferPlayer extends ChasePlayer {
 export interface ChaseOffer {
   team: string;
   season: string;
+  spin?: number;
   players: ChaseOfferPlayer[];
 }
 
@@ -215,11 +216,11 @@ export const createChaseRun = (league: League) =>
 
 export const fetchChaseRun = (id: string) => read<ChaseRun>(api.get(`games/chase/runs/${id}`));
 
-export const pickChasePlayer = (id: string, player: string, slot: number) =>
-  read<ChaseRun>(api.post(`games/chase/runs/${id}/pick`, { json: { player, slot } }));
+export const pickChasePlayer = (id: string, player: string, slot: number, spin?: number) =>
+  read<ChaseRun>(api.post(`games/chase/runs/${id}/pick`, { json: { player, slot, spin } }));
 
-export const rerollChaseSquad = (id: string) =>
-  read<ChaseRun>(api.post(`games/chase/runs/${id}/reroll`));
+export const rerollChaseSquad = (id: string, spin?: number) =>
+  read<ChaseRun>(api.post(`games/chase/runs/${id}/reroll`, { json: { spin } }));
 
 export const submitChaseRun = (id: string) =>
   read<ChaseRun>(api.post(`games/chase/runs/${id}/submit`));

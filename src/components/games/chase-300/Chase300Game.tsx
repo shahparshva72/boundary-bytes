@@ -235,6 +235,34 @@ function LeagueGame({ league, rules }: { league: ChaseLeague; rules: ChaseLeague
     body = <Result key={run.id} run={run} animate={watchedRunId === run.id} game={game} />;
   } else if (run) {
     body = <Draft run={run} game={game} />;
+  } else if (game.loadError) {
+    body = (
+      <div className="flex w-full flex-col items-center gap-3 border-2 border-black bg-white p-4 sm:p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <h2 className="text-center text-xl sm:text-2xl font-black uppercase tracking-tight text-black">
+          Could not load your saved game
+        </h2>
+        <p className="text-sm sm:text-base font-bold text-black">
+          It is still saved. Check your connection and try again.
+        </p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button type="button" variant="primary" onClick={() => game.retryLoad()}>
+            Retry
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            isLoading={game.start.isPending}
+            onClick={() => {
+              if (window.confirm('Start a new game? Your saved game will be left behind.')) {
+                game.start.mutate();
+              }
+            }}
+          >
+            Start a new game
+          </Button>
+        </div>
+      </div>
+    );
   } else {
     body = (
       <div className="flex w-full flex-col items-center gap-3 border-2 border-black bg-white p-4 sm:p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
@@ -256,9 +284,6 @@ function LeagueGame({ league, rules }: { league: ChaseLeague; rules: ChaseLeague
             it.
           </li>
         </ol>
-        {game.loadError ? (
-          <p className="text-sm font-bold text-black">Could not load your last game.</p>
-        ) : null}
         <Button
           type="button"
           size="lg"

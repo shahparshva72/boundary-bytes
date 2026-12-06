@@ -88,14 +88,14 @@ export function useChaseRun(league: League) {
 
   const pick = useMutation({
     mutationFn: ({ player, slot }: { player: string; slot: number }) =>
-      pickChasePlayer(runId, player, slot),
+      pickChasePlayer(runId, player, slot, runQuery.data?.offer?.spin),
     onMutate: clearMoveError,
     onSuccess: apply,
     onError: onMoveError,
   });
 
   const reroll = useMutation({
-    mutationFn: () => rerollChaseSquad(runId),
+    mutationFn: () => rerollChaseSquad(runId, runQuery.data?.offer?.spin),
     onMutate: clearMoveError,
     onSuccess: apply,
     onError: onMoveError,
@@ -114,8 +114,9 @@ export function useChaseRun(league: League) {
 
   return {
     run: runId ? (runQuery.data ?? null) : null,
-    isLoadingRun: !!runId && runQuery.isLoading,
+    isLoadingRun: !!runId && (runQuery.isLoading || (runQuery.isFetching && !runQuery.data)),
     loadError: runQuery.error && !runIsGone ? runQuery.error : null,
+    retryLoad: () => void runQuery.refetch(),
     moveError,
     start,
     pick,

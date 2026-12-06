@@ -134,3 +134,11 @@ export const useGameStore = create<GameStore>()(
     },
   ),
 );
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key === useGameStore.persist.getOptions().name) {
+      void useGameStore.persist.rehydrate();
+    }
+  });
+}
